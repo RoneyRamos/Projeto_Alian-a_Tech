@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aliança Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/csshome.css">
+    <link rel="stylesheet" href="../bootstrap/bootstrap.css">
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <!--button class="menu-toggle" onclick="toggleMenu()">☰</button-->
+            <img src="../img/logo.png" style="width: 40px;border-radius: 5px;"><a href="#"
+                class="navbar-brand">ALIANÇA<span>TECH</span></a>
+        </div>
+
+        <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
+            <span class="user-name" style="font-size: 14px;"><span
+                    style="color: #667eea; font-size: 20px; font-weight: bold;">Bem vindo!</span> Aluno</span>
+            <div class="profile" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="sidebar-item active">🏠 Dashboard</a>
+            <a href="cadastrofuncionario.html" class="sidebar-item">👥 Funcionários</a>
+            <a href="cadastroclientes.html" class="sidebar-item">👥 Clientes</a>
+            <a href="cadastroproduto.html" class="sidebar-item">📦 Produtos</a>
+            <a href="servicos.html" class="sidebar-item">🛠️ Serviços</a>
+            <!-- <a href="categorias.html" class="sidebar-item">🗂️ Categorias</a> -->
+            <a href="parcerias.html" class="sidebar-item">🤝 Parcerias</a>
+            <a href="financeiro.html" class="sidebar-item">💰 Financeiro</a>
+            <a href="../index.html" class="sidebar-item" style="color: #ffbcbc;">🚪 Sair</a>
+
+            <!-- <a href="../index.html" class="sidebar-item" style="margin-top: auto; color: #ffbcbc;">🚪 Sair</a> -->
+        </aside>
+
+
+
+        <div class="content">
+            <div class="banner">
+
+                <!-- <img src="../img/banner2.jpeg" width="68%" height="300px"> -->
+
+            </div>
+            <div class="welcome-card">
+                <!-- <h2>Painel Principal</h2>
+                <p>Gerencie sua empresa.</p> -->
+
+                <div class="galeria-container">
+                    <div class="foto"><img src="../img/img1.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 1"></div>
+                    <div class="foto"><img src="../img/img2.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 2"></div>
+                    <div class="foto"><img src="../img/img3.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 3"></div>
+                    <div class="foto"><img src="../img/img4.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 4"></div>
+                    <div class="foto"><img src="../img/img5.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 5"></div>
+                    <div class="foto"><img src="../img/img6.jpeg"  onclick="abrirModal(this.src)" alt="Exemplo 6"></div>
+                </div>
+
+                <!-- <div class="row" style="margin: 30px;">
+                    <div class="col-4">
+                        <div class="box box-img1">
+                            <span class="qtd">50</span>
+                            <span class="tipo">Clientes</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box box-img2">
+                            <span class="qtd">60</span>
+                            <span class="tipo">Funcionários</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box box-img3">
+                            <span class="qtd">128</span>
+                            <span class="tipo">Produtos</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box box-img4">
+                            <span class="qtd">5</span>
+                            <span class="tipo">Serviços</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box box-img5">
+                            <span class="qtd">10</span>
+                            <span class="tipo">Parcerias</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box box-img6">
+                            <span class="qtd">$</span>
+                            <span class="tipo">Financeiro</span>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <div id="meuModal" class="modal" onclick="fecharModal()">
+        <span class="fechar">&times;</span>
+        <img class="modal-conteudo" id="imgExpandida">
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        document.querySelector('.content').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+
+        function abrirModal(src) {
+            const modal = document.getElementById("meuModal");
+            const imgModal = document.getElementById("imgExpandida");
+            modal.style.display = "flex";
+            imgModal.src = src;
+        }
+
+        function fecharModal() {
+            const modal = document.getElementById("meuModal");
+            modal.style.display = "none";
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === "Escape") {
+                fecharModal();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
